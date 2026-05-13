@@ -1,0 +1,2 @@
+model,file_name,true_label,predicted_label,confidence,correct,latency_seconds,note,raw_response
+moondream,IM-0115-0001.jpeg,NORMAL,ERROR,,False,,HTTPError 500,"{""error"":""POST predict: Post \""http://127.0.0.1:63985/completion\"": read tcp 127.0.0.1:63987-\u003e127.0.0.1:63985: wsarecv: An existing connection was forcibly closed by the remote host.""}"
