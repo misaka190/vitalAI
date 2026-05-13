@@ -1,2 +1,0 @@
-model,file_name,true_label,predicted_label,confidence,correct,latency_seconds,note,raw_response
-torchxrayvision:densenet121-res224-rsna,IM-0115-0001.jpeg,NORMAL,ABNORMAL,51.65,False,1.945,Top abnormal pathology Lung Opacity=0.5165,"{""scores"": {""Pneumonia"": 0.516339, ""Lung Opacity"": 0.516522}, ""top_pathology"": ""Lung Opacity"", ""top_score"": 0.516522, ""threshold"": 0.5}"
