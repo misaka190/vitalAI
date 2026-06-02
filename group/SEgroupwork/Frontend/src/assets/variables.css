@@ -1,0 +1,122 @@
+/* ============================================
+   ClinicalNexus Design Tokens
+   ============================================ */
+
+:root {
+  --color-primary: #2459d3;
+  --color-primary-hover: #1848bb;
+  --color-primary-light: #deebff;
+  --color-primary-dark: #163d99;
+
+  --color-accent: #11a2c6;
+  --color-accent-hover: #0b88a7;
+  --color-accent-light: #def7ff;
+
+  --color-danger: #ef5b67;
+  --color-danger-hover: #df4552;
+  --color-danger-light: #ffe6ea;
+
+  --color-warning: #f49a3d;
+  --color-warning-hover: #dd8120;
+  --color-warning-light: #fff2e3;
+
+  --color-success: #2ab673;
+  --color-success-light: #dff9eb;
+
+  --bg-body: #edf4fe;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-sidebar: rgba(255, 255, 255, 0.96);
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --bg-input: #f5f8ff;
+  --bg-hover: #eef4ff;
+  --bg-active: #e8f0ff;
+  --bg-viewer: #05080f;
+  --bg-toolbar: rgba(255, 255, 255, 0.88);
+
+  --text-primary: #162033;
+  --text-secondary: #63748f;
+  --text-muted: #8fa0ba;
+  --text-on-primary: #ffffff;
+  --text-on-viewer: #ffffff;
+
+  --border-color: rgba(145, 164, 194, 0.24);
+  --border-active: #2459d3;
+
+  --shadow-sm: 0 10px 30px rgba(39, 70, 144, 0.06);
+  --shadow-md: 0 18px 42px rgba(46, 77, 153, 0.14);
+  --shadow-lg: 0 24px 60px rgba(52, 84, 160, 0.18);
+  --shadow-toolbar: 0 18px 50px rgba(45, 72, 140, 0.16);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --sidebar-width: 296px;
+  --sidebar-collapsed: 88px;
+  --header-height: 88px;
+  --right-panel-width: 360px;
+
+  --font-family: 'Segoe UI Variable', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height: 1.5;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  --z-sidebar: 40;
+  --z-header: 50;
+  --z-toolbar: 30;
+  --z-modal: 100;
+  --z-tooltip: 110;
+}
+
+[data-theme="dark"] {
+  --bg-body: #09111f;
+  --bg-card: rgba(16, 26, 44, 0.94);
+  --bg-sidebar: rgba(11, 20, 36, 0.96);
+  --bg-header: rgba(9, 17, 31, 0.92);
+  --bg-input: #15243d;
+  --bg-hover: #15243d;
+  --bg-active: #0f244d;
+  --bg-toolbar: rgba(16, 26, 44, 0.92);
+
+  --text-primary: #eff4ff;
+  --text-secondary: #9eb0cf;
+  --text-muted: #6f84a6;
+
+  --border-color: rgba(116, 137, 177, 0.22);
+
+  --shadow-sm: 0 10px 24px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 24px 46px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.42);
+  --shadow-toolbar: 0 16px 46px rgba(0, 0, 0, 0.32);
+
+  --color-primary-light: rgba(37, 89, 211, 0.24);
+  --color-danger-light: rgba(239, 91, 103, 0.2);
+  --color-warning-light: rgba(244, 154, 61, 0.2);
+  --color-accent-light: rgba(17, 162, 198, 0.18);
+  --color-success-light: rgba(42, 182, 115, 0.18);
+}

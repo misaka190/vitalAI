@@ -1,0 +1,307 @@
+[
+  {
+    "index": 1,
+    "file": "lobar_pneumonia_xray.jpg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "右下肺肺炎",
+    "pneumoniaLikelihood": 0.9,
+    "riskLevel": "中等",
+    "quality": "良好",
+    "findings": [
+      "右下肺可见片状密度增高影，边界模糊",
+      "右侧肋膈角变钝，提示少量胸腔积液",
+      "双肺纹理走行尚可，未见明显气胸征象"
+    ],
+    "impression": [
+      "右下肺实变影，符合肺炎表现",
+      "右侧少量胸腔积液",
+      "建议结合临床症状及实验室检查"
+    ],
+    "recommendation": "本报告仅为AI辅助阅片结果，不作为最终诊断依据。请结合患者临床症状（如发热、咳嗽）及实验室检查，并由放射科医生进行复核，必要时建议复查胸部CT以明确病变范围。",
+    "error": null,
+    "elapsedMs": 6440,
+    "wallMs": 6446
+  },
+  {
+    "index": 2,
+    "file": "normal_chest_xray_anatomy.jpg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "未见明显肺炎影像学征象",
+    "pneumoniaLikelihood": 0.05,
+    "riskLevel": "低",
+    "quality": "良好，图像清晰，吸气充分，无明显伪影。",
+    "findings": [
+      "双肺纹理清晰，未见明显斑片状或片状密度增高影。",
+      "双侧肺野透亮度正常，未见实变或间质性改变。",
+      "双侧肋膈角锐利，未见胸腔积液征象。"
+    ],
+    "impression": [
+      "胸部X线平片未见明显肺炎征象。",
+      "心影大小及纵隔结构未见明显异常。"
+    ],
+    "recommendation": "本报告仅为AI辅助分析结果，不能替代临床诊断。请结合患者临床症状（如发热、咳嗽等）及体格检查，由专业放射科医生进行复核。如症状持续，建议遵医嘱进一步检查。",
+    "error": null,
+    "elapsedMs": 4070,
+    "wallMs": 4090
+  },
+  {
+    "index": 3,
+    "file": "normal_pa_chest_radiograph.jpg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "未见明显肺炎征象",
+    "pneumoniaLikelihood": 0.05,
+    "riskLevel": "低",
+    "quality": "良好，图像清晰，吸气充分",
+    "findings": [
+      "双肺纹理清晰，未见明显斑片状或实变影",
+      "双侧肺野透亮度正常，未见间质性改变",
+      "双侧肋膈角锐利，未见胸腔积液征象"
+    ],
+    "impression": [
+      "胸部X线片未见明显肺炎影像学表现",
+      "心影大小及纵隔结构未见明显异常"
+    ],
+    "recommendation": "本结果仅为AI辅助分析，不能替代临床诊断。请结合患者临床症状（如发热、咳嗽等）及体格检查，由专业医生进行最终复核与诊断。",
+    "error": null,
+    "elapsedMs": 4202,
+    "wallMs": 4221
+  },
+  {
+    "index": 4,
+    "file": "normal_pa_chest_xray_flickr.jpg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "未见明显肺炎影像学表现",
+    "pneumoniaLikelihood": 0.05,
+    "riskLevel": "低",
+    "quality": "图像质量良好，肺野显示清晰，无明显伪影。",
+    "findings": [
+      "双肺纹理清晰，未见明显斑片状或片状密度增高影。",
+      "双侧肺野透亮度正常，未见实变或间质性改变。",
+      "双侧肋膈角锐利，未见胸腔积液征象。"
+    ],
+    "impression": [
+      "心肺膈未见明显异常。",
+      "未见肺炎相关影像学表现。"
+    ],
+    "recommendation": "本结果仅为AI辅助分析，不能替代临床诊断。请结合患者临床症状（如发热、咳嗽等）及体格检查，由专业医生进行最终复核与诊断。",
+    "error": null,
+    "elapsedMs": 2644,
+    "wallMs": 2646
+  },
+  {
+    "index": 5,
+    "file": "Pneumonia_PA_ARDSSevere.png",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "双肺弥漫性病变，考虑肺水肿或重症肺炎",
+    "pneumoniaLikelihood": 0.7,
+    "riskLevel": "高",
+    "quality": "床旁摄片，受体位及呼吸影响，图像质量尚可",
+    "findings": [
+      "双肺野可见弥漫性斑片状及网格状密度增高影",
+      "双侧肺门影模糊，肺纹理增粗紊乱",
+      "心影增大，双侧肋膈角变钝，提示胸腔积液可能"
+    ],
+    "impression": [
+      "双肺弥漫性渗出性改变，考虑肺水肿或重症肺炎",
+      "心影增大，伴双侧胸腔积液可能",
+      "需结合临床症状及实验室检查鉴别诊断"
+    ],
+    "recommendation": "建议结合临床症状、血气分析及心功能指标进行综合评估，必要时复查或行CT检查。此结果仅为AI辅助参考，必须由临床医生结合患者实际情况进行复核。",
+    "error": null,
+    "elapsedMs": 3963,
+    "wallMs": 3976
+  },
+  {
+    "index": 6,
+    "file": "Pneumonia_Viral_COVID-19_PA_auntminnie-a-2020_01_28_23_51_6665_2020_01_28_Vietnam_coronavirus.jpeg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "疑似肺炎",
+    "pneumoniaLikelihood": 0.85,
+    "riskLevel": "中等",
+    "quality": "良好",
+    "findings": [
+      "左肺上叶可见斑片状密度增高影",
+      "双肺纹理增粗，边缘模糊",
+      "心影及纵隔结构未见明显异常"
+    ],
+    "impression": [
+      "左肺上叶炎症性病变可能性大",
+      "建议结合临床症状及实验室检查"
+    ],
+    "recommendation": "本结果仅为AI辅助分析，非最终诊断。请务必结合患者临床症状（如发热、咳嗽）及实验室检查，并由放射科医生进行复核，必要时行胸部CT检查以明确诊断。",
+    "error": null,
+    "elapsedMs": 4205,
+    "wallMs": 4214
+  },
+  {
+    "index": 7,
+    "file": "Pneumonia_Viral_COVID-19_PA_auntminnie-b-2020_01_28_23_51_6665_2020_01_28_Vietnam_coronavirus.jpeg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "左肺上叶及下叶实变影，考虑肺炎",
+    "pneumoniaLikelihood": 0.95,
+    "riskLevel": "高",
+    "quality": "良好，图像清晰，无明显伪影",
+    "findings": [
+      "左肺上叶及下叶可见大片状密度增高影，边界模糊",
+      "左侧肺门影增大，肺纹理增粗紊乱",
+      "右肺野透亮度尚可，未见明显实变影"
+    ],
+    "impression": [
+      "左肺大叶性肺炎可能性大",
+      "建议排除左侧胸腔积液可能",
+      "心影形态未见明显异常"
+    ],
+    "recommendation": "本报告仅为AI辅助分析结果，不作为最终诊断依据。建议结合患者临床症状（如发热、咳嗽）及实验室检查，并请放射科医生复核，必要时行胸部CT检查以明确病变范围及性质。",
+    "error": null,
+    "elapsedMs": 3675,
+    "wallMs": 3676
+  },
+  {
+    "index": 8,
+    "file": "Pneumonia_Viral_COVID-19_PA_auntminnie-c-2020_01_28_23_51_6665_2020_01_28_Vietnam_coronavirus.jpeg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "双肺多发性肺炎",
+    "pneumoniaLikelihood": 0.95,
+    "riskLevel": "高",
+    "quality": "良好，图像清晰，满足诊断要求",
+    "findings": [
+      "双肺野可见多发斑片状及片状密度增高影",
+      "双肺纹理增粗、模糊，伴有间质性改变",
+      "双侧肋膈角变钝，考虑存在少量胸腔积液"
+    ],
+    "impression": [
+      "双肺多发性肺炎表现",
+      "双侧胸腔积液可能",
+      "建议结合临床症状及实验室检查"
+    ],
+    "recommendation": "本结果仅为AI辅助分析，不作为最终诊断依据。请务必结合患者临床症状（如发热、咳嗽）及实验室检查，并由放射科医生进行复核，必要时行胸部CT检查以明确病变范围。",
+    "error": null,
+    "elapsedMs": 8877,
+    "wallMs": 8887
+  },
+  {
+    "index": 9,
+    "file": "Pneumonia_Viral_COVID-19_PA_auntminnie-d-2020_01_28_23_51_6665_2020_01_28_Vietnam_coronavirus.jpeg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "疑似肺炎",
+    "pneumoniaLikelihood": 0.85,
+    "riskLevel": "高",
+    "quality": "良好",
+    "findings": [
+      "左肺中下野可见大片状密度增高影，边界模糊",
+      "左肺纹理增粗、紊乱，伴有实变征象",
+      "右肺野透亮度尚可，未见明显局灶性实变"
+    ],
+    "impression": [
+      "左肺肺炎可能性大",
+      "建议结合临床症状及实验室检查",
+      "需排除其他肺部浸润性病变"
+    ],
+    "recommendation": "本结果仅为AI辅助分析，不能替代临床诊断。请务必结合患者临床症状（如发热、咳嗽等）及实验室检查，并由放射科医生进行最终复核。建议进一步行胸部CT检查以明确病变性质及范围。",
+    "error": null,
+    "elapsedMs": 3214,
+    "wallMs": 3228
+  },
+  {
+    "index": 10,
+    "file": "Pneumonia_Viral_COVID-19_PA_lancet-case2a.jpg",
+    "ok": false,
+    "status": "error",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": null,
+    "pneumoniaLikelihood": null,
+    "riskLevel": null,
+    "quality": null,
+    "findings": null,
+    "impression": null,
+    "recommendation": null,
+    "error": "Gemini请求失败：Illegal trailing comma before end of object: line 16 column 80 (char 390)",
+    "elapsedMs": 18877,
+    "wallMs": 18887
+  },
+  {
+    "index": 11,
+    "file": "Pneumonia_Viral_COVID-19_PA_nejmc2001573_f1a.jpeg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "双肺多发渗出性病变，考虑肺炎可能性大",
+    "pneumoniaLikelihood": 0.85,
+    "riskLevel": "高",
+    "quality": "良好，图像清晰，满足诊断要求",
+    "findings": [
+      "双肺野可见多发斑片状及片状密度增高影",
+      "右肺下野可见实变影，边界模糊",
+      "双侧肋膈角变钝，提示存在少量胸腔积液"
+    ],
+    "impression": [
+      "双肺多发渗出性病变，符合肺炎影像学表现",
+      "双侧少量胸腔积液",
+      "心影增大，需结合临床排除心源性因素"
+    ],
+    "recommendation": "本结果仅为AI辅助分析，请结合患者临床症状、实验室检查，并由放射科医生复核。建议进一步行胸部CT检查以明确病变性质。",
+    "error": null,
+    "elapsedMs": 12165,
+    "wallMs": 12173
+  },
+  {
+    "index": 12,
+    "file": "Pneumonia_Viral_COVID-19_PA_nejmc2001573_f1b.jpeg",
+    "ok": true,
+    "status": "ok",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": "双肺多发斑片状影，考虑肺炎可能性大",
+    "pneumoniaLikelihood": 0.85,
+    "riskLevel": "高",
+    "quality": "良好，图像清晰，吸气充分",
+    "findings": [
+      "双肺野可见多发斑片状及片状密度增高影",
+      "双肺纹理增粗，伴有间质性改变表现",
+      "双侧肋膈角变钝，考虑少量胸腔积液"
+    ],
+    "impression": [
+      "双肺多发斑片状影，符合肺炎影像学表现",
+      "双侧胸腔积液",
+      "建议结合临床症状及实验室检查"
+    ],
+    "recommendation": "本报告为AI辅助阅片结果，仅供参考。请结合患者临床症状（如发热、咳嗽等）及实验室检查，并由放射科医生进行最终复核，必要时建议行胸部CT检查以明确诊断。",
+    "error": null,
+    "elapsedMs": 3361,
+    "wallMs": 3371
+  },
+  {
+    "index": 13,
+    "file": "pneumonia_xray.jpg",
+    "ok": false,
+    "status": "error",
+    "model": "gemini-3.1-flash-lite",
+    "diagnosis": null,
+    "pneumoniaLikelihood": null,
+    "riskLevel": null,
+    "quality": null,
+    "findings": null,
+    "impression": null,
+    "recommendation": null,
+    "error": "Gemini请求失败：Remote end closed connection without response",
+    "elapsedMs": 4624,
+    "wallMs": 4633
+  }
+]
