@@ -45,21 +45,42 @@ VitalAI is a two-tier, composable microservice application:
 `POST /api/diagnose-batch`, `POST /api/load-model`,
 `POST /api/load-default-model`.
 
-## 3. Alignment with OPEA
+## 3. Alignment with OPEA (Components Used)
 
-VitalAI is designed to map cleanly onto **OPEA's modular, composable GenAI
-architecture** rather than as a monolith:
+VitalAI is built as a set of **modular, composable GenAI microservices** that map
+directly onto OPEA's architecture rather than as a monolith. Two OPEA component
+categories are realized in the current implementation, and the remainder are
+documented as the production extension path.
 
-- **Composable microservice.** The model service is a self-contained inference
-  component with a stable REST contract, directly wrappable as an OPEA
-  GenAIComps microservice and orchestrable in an OPEA `ServiceOrchestrator`
-  megaservice (frontend → orchestrator → local-inference comp → optional
-  Gemini/LLM comp → consensus).
+**Implemented component categories:**
+
+- **LLM (generative reasoning).** VitalAI incorporates an LLM inference stage: an
+  optional generative-AI reviewer (currently Google Gemini) produces an
+  independent radiology read for chest X-rays. It is invoked through a clean,
+  interchangeable "LLM reasoning" boundary (`analyze_with_gemini` in
+  `model_service.py`), so the backend can be pointed at an **OPEA-hosted LLM
+  endpoint** (e.g., TGI / vLLM served under OPEA GenAIComps) with no frontend
+  change. This is a true LLM component in the pipeline, not a placeholder.
+- **Orchestration.** The service implements an explicit multi-stage
+  orchestration flow: `local CNN-Transformer inference → gated LLM review
+  (off/uncertain/all policy) → weighted consensus fusion (local 0.6 / LLM 0.4) →
+  structured report`. This is exactly the megaservice pattern OPEA's
+  `ServiceOrchestrator` formalizes (frontend → orchestrator → inference comp →
+  LLM comp → consensus), and the current orchestration logic can be lifted into
+  an OPEA orchestrator directly because each stage already exposes/consumes a
+  stable REST contract.
+
+**Documented extension path (not in the current build):** RAG, Vector DB, and
+Guardrails are not part of this submission. A natural next iteration adds a RAG +
+Vector-DB component to ground the LLM read in curated radiology guidelines, and a
+Guardrails component to enforce the clinical-disclaimer and safety policy — all
+as additional OPEA GenAIComps behind the same orchestrator.
+
+**Supporting alignment:**
+
 - **Pluggable model backends.** `/api/load-model` and `/api/load-default-model`
   let the inference component swap checkpoints at runtime, matching OPEA's
-  model-serving abstraction. The Gemini layer is an interchangeable "LLM
-  reasoning" component that could be replaced by an OPEA-hosted LLM endpoint
-  (e.g., TGI / vLLM served under OPEA) with no frontend change.
+  model-serving abstraction.
 - **Evaluation & metrics.** The classifier is validated with accuracy,
   precision, recall, specificity, and F1 (see `fine_tune_pneumoniamnist.py`),
   consistent with OPEA's GenAIEval-style evaluation methodology.

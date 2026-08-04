@@ -51,6 +51,19 @@ modular, composable, production-ready GenAI microservices (see
   `/api/load-model`, `/api/load-default-model`), making it directly orchestrable
   by an OPEA GenAIComps pipeline.
 
+### OPEA components used
+
+| OPEA component | Status in this build | Where |
+|----------------|---------------------|-------|
+| **LLM** | ✅ Implemented — generative reasoning stage (Gemini today; swappable for an OPEA-hosted TGI/vLLM endpoint) | `analyze_with_gemini` in `model_service.py` |
+| **Orchestration** | ✅ Implemented — multi-stage flow: local inference → gated LLM review → weighted consensus → report | `diagnose` / `build_combined_report` in `model_service.py` |
+| RAG | ⬜ Not in this build — documented extension path | — |
+| Vector DB | ⬜ Not in this build — documented extension path | — |
+| Guardrails | ⬜ Not in this build — documented extension path | — |
+
+See [TECHNICAL_REPORT.md](./TECHNICAL_REPORT.md) §3 for details and the planned
+RAG / Vector-DB / Guardrails extensions.
+
 ---
 
 ## Repository Layout
