@@ -1238,6 +1238,17 @@ def main() -> None:
     print("Open the frontend, choose a .pth/.pt model file, then upload a chest X-ray image.")
     print(f"Default demo model path: {Path(os.getenv('VITALAI_MODEL_PATH', str(DEFAULT_MODEL_PATH)))}")
     print(f"Gemini model: {current_gemini_model()} ({'configured' if os.getenv('GEMINI_API_KEY') else 'not configured'})")
+
+    # Optionally preload the bundled default model at startup so the service is
+    # immediately ready for inference (useful for one-click / container deploys).
+    if os.getenv("VITALAI_AUTOLOAD_MODEL", "1").strip().lower() in {"1", "true", "yes"}:
+        try:
+            info = load_default_model()
+            print(f"Preloaded default model: {info.get('modelName')} on {info.get('device')}")
+        except Exception as exc:  # noqa: BLE001 - never block startup on model load
+            print(f"WARNING: could not preload default model: {exc}")
+            print("The service will still start; load a model from the frontend before diagnosing.")
+
     ThreadingHTTPServer((host, port), ModelServiceHandler).serve_forever()
 
 

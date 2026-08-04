@@ -1,0 +1,15 @@
+# Python dependencies for the VitalAI model service (model_service.py) and
+# the fine-tuning script (fine_tune_pneumoniamnist.py).
+#
+# The HTTP layer uses only the Python standard library (http.server), so no
+# web framework is required. All third-party dependencies are permissively
+# licensed (BSD/MIT/HPND), keeping the project fully Apache-2.0 / MIT compatible.
+#
+# CPU-only wheels are sufficient; a GPU is optional. For a strictly CPU
+# environment you may install torch/torchvision from the CPU index, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0
+Pillow>=10.0.0

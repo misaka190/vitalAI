@@ -90,7 +90,8 @@ export type BatchDiagnosisPayload = {
 }
 
 export function useModelApiConsole() {
-  const serviceBaseUrl = ref(localStorage.getItem('vitalai-model-service') ?? 'http://127.0.0.1:7891')
+  const defaultServiceUrl = import.meta.env.VITE_MODEL_SERVICE_URL ?? 'http://127.0.0.1:7891'
+  const serviceBaseUrl = ref(localStorage.getItem('vitalai-model-service') ?? defaultServiceUrl)
   const selectedModelFile = ref<File | null>(null)
   const modelFileName = ref('')
   const selectedFile = ref<File | null>(null)

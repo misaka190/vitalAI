@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1
+#
+# VitalAI model service (CNN-Transformer + optional Gemini review).
+# CPU-only image; runs the standard-library HTTP server on port 7891.
+#
+# Licensed under the Apache License, Version 2.0.
+
+FROM python:3.11-slim AS runtime
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    VITALAI_MODEL_HOST=0.0.0.0 \
+    VITALAI_MODEL_PORT=7891 \
+    VITALAI_AUTOLOAD_MODEL=1
+
+WORKDIR /app
+
+# System libraries required by Pillow / torchvision image decoding.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python deps first for better layer caching.
+# Use the CPU wheel index so we never pull multi-GB CUDA packages.
+COPY requirements.txt ./
+RUN pip install --upgrade pip \
+    && pip install --index-url https://download.pytorch.org/whl/cpu \
+        torch torchvision \
+    && pip install numpy Pillow
+
+# Application code + bundled default model + datasets.
+COPY model_service.py fine_tune_pneumoniamnist.py ./
+COPY trained_models/ ./trained_models/
+COPY data/ ./data/
+COPY "aa47a205dab6f998892183bc9ede5322-master-5315c7b527cbe518385dd62576d225a4d1562ecf" \
+     "./aa47a205dab6f998892183bc9ede5322-master-5315c7b527cbe518385dd62576d225a4d1562ecf"
+
+EXPOSE 7891
+
+# Basic liveness probe against the health endpoint.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:7891/api/health', timeout=3).status==200 else 1)"
+
+CMD ["python", "model_service.py"]

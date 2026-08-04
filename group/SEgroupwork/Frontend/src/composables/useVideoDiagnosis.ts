@@ -83,7 +83,8 @@ export function useVideoDiagnosis() {
     '[10:12:15] INFO  Uploaded images will not be diagnosed until you run model inference.',
   ])
 
-  const apiUrl = ref(localStorage.getItem('vitalai-model-service') ?? 'http://127.0.0.1:7891')
+  const defaultServiceUrl = import.meta.env.VITE_MODEL_SERVICE_URL ?? 'http://127.0.0.1:7891'
+  const apiUrl = ref(localStorage.getItem('vitalai-model-service') ?? defaultServiceUrl)
   const apiKey = ref('')
   const modelName = ref('Local CNN-Transformer')
   const selectedModelFile = ref<File | null>(null)

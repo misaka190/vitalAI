@@ -1,0 +1,52 @@
+# One-click deployment for the VitalAI pneumonia screening assistant.
+#
+#   docker compose up --build
+#
+# Services:
+#   * model-service : CPU-only CNN-Transformer inference API (port 7891)
+#   * frontend      : Vue 3 dashboard served by nginx (port 8080)
+#
+# Runs on a single node within the challenge hardware envelope
+# (64 GB RAM / 4-core CPU / GPU optional). Licensed under Apache-2.0.
+
+services:
+  model-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    image: vitalai/model-service:latest
+    container_name: vitalai-model-service
+    ports:
+      - "7891:7891"
+    environment:
+      VITALAI_MODEL_HOST: 0.0.0.0
+      VITALAI_MODEL_PORT: "7891"
+      VITALAI_AUTOLOAD_MODEL: "1"
+      # Optional Gemini second-opinion. Leave empty for local-only inference.
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.5-flash}"
+      GEMINI_REVIEW_MODE: "${GEMINI_REVIEW_MODE:-uncertain}"
+      GEMINI_MAX_WORKERS: "${GEMINI_MAX_WORKERS:-3}"
+      LOCAL_BATCH_SIZE: "${LOCAL_BATCH_SIZE:-8}"
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: 12g
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+      args:
+        # The browser reaches the model service on the host port published
+        # above. Override for remote deployments, e.g. http://<host>:7891.
+        VITE_MODEL_SERVICE_URL: "${VITE_MODEL_SERVICE_URL:-http://127.0.0.1:7891}"
+    image: vitalai/frontend:latest
+    container_name: vitalai-frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - model-service
+    restart: unless-stopped

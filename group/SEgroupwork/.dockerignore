@@ -1,0 +1,29 @@
+# Keep build contexts small and reproducible.
+
+# Python
+__pycache__/
+*.pyc
+*.log
+.env
+.env.local
+uploaded_models/
+
+# Node / frontend build artifacts (rebuilt inside the image)
+Frontend/node_modules/
+Frontend/dist/
+**/node_modules/
+
+# Vendored original team repo: bulky demo media not needed at runtime.
+# The default model checkpoint (final_model (1)(1).pth) is still copied
+# explicitly by Dockerfile.backend.
+**/*.mp4
+**/*.pptx
+**/attention_heatmaps/
+**/demo/
+
+# Git / IDE
+.git/
+.gitignore
+.vite/
+.idea/
+.vscode/
