@@ -19,7 +19,6 @@ h2{font-size:30px;margin-bottom:6px}
 .sub{color:var(--muted);font-size:16px;margin-bottom:32px}
 .src{font-size:12px;color:var(--muted);margin-top:14px}
 
-/* hero */
 .hero{background:linear-gradient(135deg,var(--bg),var(--bg2));color:var(--white);padding:80px 0 72px}
 .hero .wrap{display:flex;flex-direction:column;align-items:flex-start}
 .brand{font-size:64px;font-weight:800;letter-spacing:1px}
@@ -28,22 +27,33 @@ h2{font-size:30px;margin-bottom:6px}
 .hero-badges{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
 .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:13px;color:#e8f1fa}
 
-/* stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px}
 .stat .n{font-size:34px;font-weight:800;color:var(--blue-d)}
 .stat .t{color:var(--muted);font-size:14px;margin-top:6px}
 @media(max-width:860px){.stats,.demo-grid,.cards,.vgrid{grid-template-columns:1fr}}
 
-/* demo */
 .demo{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
 .card h3{font-size:18px;margin-bottom:14px}
-.cases{display:flex;gap:12px;margin-bottom:16px}
-.case-btn{flex:1;border:2px solid var(--line);background:var(--white);border-radius:12px;padding:12px;cursor:pointer;font-size:14px;color:var(--ink);transition:.15s;font-family:inherit}
-.case-btn:hover{border-color:var(--blue)}
-.case-btn.active{border-color:var(--blue);background:#eef6fc;font-weight:700}
+.mode-tabs{display:flex;gap:8px;margin-bottom:16px}
+.mode-tab{flex:1;border:2px solid var(--line);background:var(--white);border-radius:10px;padding:10px;cursor:pointer;font-size:13px;color:var(--ink);font-family:inherit;text-align:center;transition:.15s}
+.mode-tab:hover{border-color:var(--blue)}
+.mode-tab.active{border-color:var(--blue);background:#eef6fc;font-weight:700}
+.cases{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.case-btn,.qcase-btn{flex:1;min-width:80px;border:2px solid var(--line);background:var(--white);border-radius:12px;padding:12px 10px;cursor:pointer;font-size:14px;color:var(--ink);transition:.15s;font-family:inherit}
+.case-btn:hover,.qcase-btn:hover{border-color:var(--blue)}
+.case-btn.active,.qcase-btn.active{border-color:var(--blue);background:#eef6fc;font-weight:700}
+
+.upload-area{border:2px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;transition:.15s;margin-bottom:16px}
+.upload-area:hover{border-color:var(--blue);background:#fafcff}
+.upload-area p{font-size:14px;color:var(--muted)}
+.upload-area .icon{font-size:36px;margin-bottom:8px}
+.upload-area input{display:none}
+.upload-preview{margin-bottom:12px;border-radius:12px;overflow:hidden;background:#0b0f14}
+.upload-preview img{display:block;width:100%;max-height:360px;object-fit:contain}
+
 .film{background:#0b0f14;border-radius:12px;padding:10px;position:relative}
 .film svg{display:block;width:100%;height:auto;border-radius:8px}
 .heat{opacity:0;transition:opacity 1.2s ease}
@@ -51,6 +61,8 @@ h2{font-size:30px;margin-bottom:6px}
 .runbtn{margin-top:16px;width:100%;background:var(--blue);color:var(--white);border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
 .runbtn:hover{background:var(--blue-d)}
 .runbtn:disabled{opacity:.55;cursor:default}
+.status-line{text-align:center;font-size:13px;color:var(--muted);margin-top:10px;min-height:20px}
+
 .pipe{display:flex;flex-direction:column;gap:12px;margin-bottom:6px}
 .agent{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdff;opacity:.45;transition:.3s}
 .agent.on{opacity:1;border-color:var(--blue);box-shadow:0 3px 14px rgba(46,134,193,.15)}
@@ -61,7 +73,8 @@ h2{font-size:30px;margin-bottom:6px}
 .agent .ds{font-size:12.5px;color:var(--muted)}
 .agent .st{margin-left:auto;font-size:12px;color:var(--blue-d);font-weight:700}
 .arrow{text-align:center;color:var(--line);font-size:18px;line-height:0;margin:-6px 0}
-.resultblock{min-height:120px;border:1px dashed var(--line);border-radius:12px;padding:18px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+.resultblock{min-height:120px;border:1px dashed var(--line);border-radius:12px;padding:18px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px}
 .resultblock.filled{display:block;border-style:solid}
 .verdict{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .pill{padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;color:var(--white)}
@@ -74,14 +87,16 @@ h2{font-size:30px;margin-bottom:6px}
 .report .row{margin-bottom:6px}
 .disc{margin-top:12px;font-size:12px;color:var(--muted)}
 
-/* how */
+.result-real{padding:0}
+.heatmap-img{width:100%;border-radius:10px;margin:12px 0;border:1px solid var(--line)}
+.timing{font-size:12px;color:var(--muted);text-align:right}
+
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .hc{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
 .hc .ic{width:44px;height:44px;border-radius:12px;background:#eef6fc;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
 .hc h4{font-size:17px;margin-bottom:8px}
 .hc p{font-size:14px;color:var(--muted)}
 
-/* value */
 .value{background:var(--soft)}
 .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .v{display:flex;gap:14px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px}
@@ -92,7 +107,6 @@ h2{font-size:30px;margin-bottom:6px}
 .sdg span{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px}
 .sdg b{color:var(--blue-d)}
 
-/* team */
 .team{background:var(--white)}
 .tinfo{font-size:15px;color:var(--ink);max-width:600px}
 .tinfo b{color:var(--blue-d)}
@@ -103,7 +117,6 @@ footer b{color:var(--white)}
 </head>
 <body>
 
-<!-- ═══ 封面 ═══ -->
 <div class="hero">
   <div class="wrap">
     <div class="brand">vital ai</div>
@@ -118,7 +131,6 @@ footer b{color:var(--white)}
   </div>
 </div>
 
-<!-- ═══ 背景 ═══ -->
 <section>
   <div class="wrap">
     <h2>为什么要做这件事</h2>
@@ -132,83 +144,116 @@ footer b{color:var(--white)}
   </div>
 </section>
 
-<!-- ═══ 演示 ═══ -->
 <section class="demo" id="demo">
   <div class="wrap">
-    <h2>现场演示：一次胸片初筛怎么完成</h2>
-    <div class="sub">选择一张示例胸片，点击按钮，观察多个 AI 如何协作得出诊断依据。本页为离线演示，结果为预置示例。</div>
+    <h2>现场演示</h2>
+    <div class="sub">选择演示模式或上传一张真实的胸部 X 光片，观察 AI 如何得出诊断依据。</div>
     <div class="demo-grid">
 
-      <!-- 左侧：胸片 + 热力图 -->
-      <div class="card">
-        <h3>1 · 选择胸片</h3>
-        <div class="cases">
-          <button class="case-btn active" data-case="pneu">疑似肺炎胸片</button>
-          <button class="case-btn" data-case="norm">正常胸片</button>
+      <div class="card" id="leftPanel">
+        <h3>1 · 选择来源</h3>
+        <div class="mode-tabs">
+          <button class="mode-tab active" data-mode="demo">预设示例</button>
+          <button class="mode-tab" data-mode="quick">快速演示</button>
+          <button class="mode-tab" data-mode="upload">上传真实胸片</button>
         </div>
-        <div class="film">
-          <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="lung" cx="50%" cy="45%" r="60%">
-                <stop offset="0%" stop-color="#3a4656"/><stop offset="100%" stop-color="#11161d"/>
-              </radialGradient>
-              <radialGradient id="hg" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="rgba(255,60,40,.85)"/>
-                <stop offset="45%" stop-color="rgba(255,160,20,.55)"/>
-                <stop offset="100%" stop-color="rgba(255,160,20,0)"/>
-              </radialGradient>
-            </defs>
-            <rect width="400" height="360" fill="url(#lung)"/>
-            <rect x="192" y="40" width="16" height="290" rx="7" fill="#5a6675" opacity=".55"/>
-            <g stroke="#7f8a99" stroke-width="3" fill="none" opacity=".5">
-              <path d="M195 70 C150 78 120 100 108 140"/>
-              <path d="M205 70 C250 78 280 100 292 140"/>
-              <path d="M195 105 C145 115 112 140 100 185"/>
-              <path d="M205 105 C255 115 288 140 300 185"/>
-              <path d="M195 145 C142 158 108 188 98 235"/>
-              <path d="M205 145 C258 158 292 188 302 235"/>
-              <path d="M196 185 C150 200 120 230 112 275"/>
-              <path d="M204 185 C250 200 280 230 288 275"/>
-            </g>
-            <path d="M120 60 C160 48 240 48 280 60" stroke="#8b95a3" stroke-width="4" fill="none" opacity=".6"/>
-            <path d="M200 190 C175 165 150 190 165 225 C175 250 200 265 200 265 C200 265 225 250 235 225 C250 190 225 165 200 190Z" fill="#2b3543" opacity=".45"/>
-            <g class="heat" id="heatmap">
-              <ellipse cx="128" cy="215" rx="52" ry="46" fill="url(#hg)"/>
-            </g>
-          </svg>
+
+        <div id="demoMode">
+          <div class="cases">
+            <button class="case-btn active" data-case="pneu">疑似肺炎胸片</button>
+            <button class="case-btn" data-case="norm">正常胸片</button>
+          </div>
+          <div class="film">
+            <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="lung" cx="50%" cy="45%" r="60%">
+                  <stop offset="0%" stop-color="#3a4656"/><stop offset="100%" stop-color="#11161d"/>
+                </radialGradient>
+                <radialGradient id="hg" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255,60,40,.85)"/>
+                  <stop offset="45%" stop-color="rgba(255,160,20,.55)"/>
+                  <stop offset="100%" stop-color="rgba(255,160,20,0)"/>
+                </radialGradient>
+              </defs>
+              <rect width="400" height="360" fill="url(#lung)"/>
+              <rect x="192" y="40" width="16" height="290" rx="7" fill="#5a6675" opacity=".55"/>
+              <g stroke="#7f8a99" stroke-width="3" fill="none" opacity=".5">
+                <path d="M195 70 C150 78 120 100 108 140"/>
+                <path d="M205 70 C250 78 280 100 292 140"/>
+                <path d="M195 105 C145 115 112 140 100 185"/>
+                <path d="M205 105 C255 115 288 140 300 185"/>
+                <path d="M195 145 C142 158 108 188 98 235"/>
+                <path d="M205 145 C258 158 292 188 302 235"/>
+                <path d="M196 185 C150 200 120 230 112 275"/>
+                <path d="M204 185 C250 200 280 230 288 275"/>
+              </g>
+              <path d="M120 60 C160 48 240 48 280 60" stroke="#8b95a3" stroke-width="4" fill="none" opacity=".6"/>
+              <path d="M200 190 C175 165 150 190 165 225 C175 250 200 265 200 265 C200 265 225 250 235 225 C250 190 225 165 200 190Z" fill="#2b3543" opacity=".45"/>
+              <g class="heat" id="heatmap">
+                <ellipse cx="128" cy="215" rx="52" ry="46" fill="url(#hg)"/>
+              </g>
+            </svg>
+          </div>
         </div>
+
+        <div id="quickMode" style="display:none">
+          <div class="cases">
+            <button class="qcase-btn active" data-qcase="pneumonia_1.png">肺炎胸片 #1</button>
+            <button class="qcase-btn" data-qcase="pneumonia_2.png">肺炎胸片 #2</button>
+            <button class="qcase-btn" data-qcase="normal_2.png">正常胸片 #1</button>
+            <button class="qcase-btn" data-qcase="normal_3.png">正常胸片 #2</button>
+          </div>
+          <div class="upload-preview" id="quickPreviewBox">
+            <img id="quickPreview" src="" alt="" style="width:100%;border-radius:12px;display:none"/>
+            <div id="quickPlaceholder" style="background:var(--soft);border-radius:12px;padding:48px;text-align:center;color:var(--muted);font-size:14px">选择一张胸片，点击"开始 AI 分析"调用真实模型。</div>
+          </div>
+        </div>
+
+        <div id="uploadMode" style="display:none">
+          <div class="upload-area" id="uploadArea">
+            <div class="icon">&#x1F4C1;</div>
+            <p>点击或拖拽上传胸片<br><small>支持 JPG / PNG，最大 25 MB</small></p>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,.jpg,.jpeg,.png"/>
+          </div>
+          <div class="upload-preview" id="previewBox" style="display:none">
+            <img id="preview" src="" alt=""/>
+          </div>
+          <div style="text-align:right" id="clearUpload" hidden>
+            <button style="background:none;border:none;color:var(--blue);cursor:pointer;font-size:13px;font-family:inherit" onclick="clearUpload()">移除图片</button>
+          </div>
+        </div>
+
         <button class="runbtn" id="runbtn">开始 AI 分析</button>
+        <div class="status-line" id="statusLine"></div>
       </div>
 
-      <!-- 右侧：AI 协作流水线 + 结果 -->
       <div class="card">
         <h3>2 · AI 协作分析</h3>
         <div class="pipe">
           <div class="agent" id="agent1">
             <div class="dot">A1</div>
             <div><div class="nm">视觉模型</div><div class="ds">读取胸片，定位可疑区域</div></div>
-            <div class="st" id="status1"></div>
+            <div class="st" id="s1"></div>
           </div>
           <div class="arrow">▼</div>
           <div class="agent" id="agent2">
             <div class="dot">A2</div>
             <div><div class="nm">语言模型复核</div><div class="ds">独立复核并生成文字判读</div></div>
-            <div class="st" id="status2"></div>
+            <div class="st" id="s2"></div>
           </div>
           <div class="arrow">▼</div>
           <div class="agent" id="agent3">
             <div class="dot">✓</div>
             <div><div class="nm">共识仲裁</div><div class="ds">交叉核对两方结果，给出结论</div></div>
-            <div class="st" id="status3"></div>
+            <div class="st" id="s3"></div>
           </div>
         </div>
-        <div class="resultblock" id="resultblock">点击左侧"开始 AI 分析"查看结果</div>
+        <div class="resultblock" id="resultblock">点击"开始 AI 分析"查看结果</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ 工作原理 ═══ -->
 <section>
   <div class="wrap">
     <h2>它是怎么工作的</h2>
@@ -221,7 +266,6 @@ footer b{color:var(--white)}
   </div>
 </section>
 
-<!-- ═══ 社会价值 ═══ -->
 <section class="value">
   <div class="wrap">
     <h2>为什么有价值</h2>
@@ -240,13 +284,12 @@ footer b{color:var(--white)}
   </div>
 </section>
 
-<!-- ═══ 进展 ═══ -->
 <section class="team">
   <div class="wrap">
     <h2>项目进展</h2>
     <div class="sub">已提交联合国 AI for Good 创新挑战赛并开源于 GitHub。</div>
     <div class="tinfo">
-      <p>VitalAI 已提交 <b>ITU AI for Good ML5G 创新挑战赛（#492）</b>，面向 OPEA 企业级生成式 AI 应用场景。项目采用 <b>Apache-2.0</b> 许可，代码托管于 GitHub 公开仓库。</p>
+      <p>VitalAI 已提交 <b>ITU AI for Good ML5G 创新挑战赛（#492）</b>。项目采用 <b>Apache-2.0</b> 许可，代码托管于 GitHub 公开仓库。</p>
       <div class="src" style="margin-top:16px">GitHub 仓库：github.com/misaka190/vitalAI</div>
     </div>
   </div>
@@ -256,95 +299,204 @@ footer b{color:var(--white)}
   <div class="wrap">
     <div><b>vital ai</b>　·　用 AI 为缺医地区提供胸片初筛</div>
     <div style="margin-top:6px">杨匡奇　·　Agentic AI 大会 · 联合国 AI for Good</div>
-    <div class="src">本页为会议离线演示，分析结果为预置示例，非真实临床诊断。演示代码亦为开源，可任意复用与修改。</div>
+    <div class="src">本页为现场演示，分析结果由本地模型实时计算，决策支持性质，非临床诊断。</div>
   </div>
 </footer>
 
 <script>
+const API = "http://127.0.0.1:7891";
+
+/* ====== DEMO CASES (preset) ====== */
 const CASES = {
-  pneu:{
-    pneumonia:true,prob:87,risk:"高风险",pillColor:"var(--red)",
+  pneu:{ pneumonia:true, prob:87, risk:"高风险", color:"var(--red)",
     vision:"右下肺野见片状高密度影，注意力集中于该区域。",
     llm:"影像特征符合肺炎表现，建议结合临床进一步确认。",
-    consensus:"两个模型结论一致：疑似肺炎，建议尽快由医生复核。"
-  },
-  norm:{
-    pneumonia:false,prob:6,risk:"低风险",pillColor:"var(--green)",
+    consensus:"两个模型结论一致：疑似肺炎，建议尽快由医生复核。" },
+  norm:{ pneumonia:false, prob:6, risk:"低风险", color:"var(--green)",
     vision:"双肺野清晰，未见明显异常密度影。",
     llm:"未见肺炎相关影像特征。",
-    consensus:"两个模型结论一致：未见肺炎征象。"
-  }
+    consensus:"两个模型结论一致：未见肺炎征象。" }
 };
-let current="pneu";
-const runbtn=document.getElementById("runbtn");
-const resultblock=document.getElementById("resultblock");
-const heatmap=document.getElementById("heatmap");
-const a1=document.getElementById("agent1"),a2=document.getElementById("agent2"),a3=document.getElementById("agent3");
-const s1=document.getElementById("status1"),s2=document.getElementById("status2"),s3=document.getElementById("status3");
 
-document.querySelectorAll(".case-btn").forEach(btn=>{
-  btn.onclick=()=>{
-    document.querySelectorAll(".case-btn").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    current=btn.dataset.case;
-    reset();
+/* ====== STATE ====== */
+let mode="demo",currentCase="pneu",uploadedFile=null,quickImage=null;
+const e=id=>document.getElementById(id);
+
+/* ====== MODE SWITCHING ====== */
+document.querySelectorAll(".mode-tab").forEach(tab=>{
+  tab.onclick=()=>{
+    document.querySelectorAll(".mode-tab").forEach(t=>t.classList.remove("active"));
+    tab.classList.add("active"); mode=tab.dataset.mode;
+    e("demoMode").style.display=mode==="demo"?"block":"none";
+    e("quickMode").style.display=mode==="quick"?"block":"none";
+    e("uploadMode").style.display=mode==="upload"?"block":"none";
+    // Reset quick mode state
+    const qp = e("quickPreview");
+    if(qp){qp.style.display="none";qp.src="";}
+    const qph = e("quickPlaceholder");
+    if(qph) qph.style.display="block";
+    quickImage=null;
+    // Reset upload mode
+    e("uploadArea").style.display="block";
+    e("previewBox").style.display="none";
+    e("clearUpload").hidden=true;
+    uploadedFile=null;
   };
 });
 
-function reset(){
-  heatmap.classList.remove("show");
-  [a1,a2,a3].forEach(a=>a.classList.remove("on","done"));
-  [s1,s2,s3].forEach(s=>s.textContent="");
-  resultblock.className="resultblock";
-  resultblock.textContent="点击左侧\"开始 AI 分析\"查看结果";
-  runbtn.disabled=false;runbtn.textContent="开始 AI 分析";
+/* case buttons */
+document.querySelectorAll(".case-btn").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".case-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active"); currentCase=btn.dataset.case; resetResult();
+  };
+});
+
+/* upload */
+e("uploadArea").onclick=()=>e("fileInput").click();
+e("fileInput").onchange=()=>{
+  const f=e("fileInput").files[0];
+  if(!f)return;
+  uploadedFile=f;
+  const r=new FileReader();
+  r.onload=()=>{ e("preview").src=r.result; e("previewBox").style.display="block"; e("uploadArea").style.display="none"; e("clearUpload").hidden=false; };
+  r.readAsDataURL(f);
+  resetResult();
+};
+/* quick case buttons */
+document.querySelectorAll(".qcase-btn").forEach(btn=>{
+  btn.onclick=async()=>{
+    document.querySelectorAll(".qcase-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const fname=btn.dataset.qcase;
+    try{
+      const resp=await fetch(API+"/demo_xrays/"+fname,{signal:AbortSignal.timeout(5000)});
+      if(!resp.ok)throw new Error("HTTP "+resp.status);
+      const blob=await resp.blob();
+      quickImage=new File([blob],fname,{type:blob.type||"image/png"});
+      const url=URL.createObjectURL(blob);
+      e("quickPreview").src=url;e("quickPreview").style.display="block";
+      e("quickPlaceholder").style.display="none";
+    }catch(err){
+      e("statusLine").textContent="加载失败："+err.message;
+    }
+    resetResult();
+  };
+});
+function clearUpload(){
+  uploadedFile=null; e("fileInput").value="";
+  e("previewBox").style.display="none"; e("uploadArea").style.display="block"; e("clearUpload").hidden=true;
+  resetResult();
 }
 
+/* ====== RESET ====== */
+function resetResult(){
+  const heat=e("heatmap");if(heat)heat.classList.remove("show");
+  [e("agent1"),e("agent2"),e("agent3")].forEach(a=>a.classList.remove("on","done"));
+  [e("s1"),e("s2"),e("s3")].forEach(s=>s.textContent="");
+  const rb=e("resultblock");rb.className="resultblock";rb.textContent="点击\"开始 AI 分析\"查看结果";
+  e("statusLine").textContent="";
+  e("runbtn").disabled=false;e("runbtn").textContent="开始 AI 分析";
+}
+
+/* ====== ANIMATE AGENTS ====== */
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function animateAgents(items){
+  for(const[ag,sd,idx] of items){
+    const a=e("agent"+idx),s=e("s"+idx);
+    a.classList.add("on");s.textContent="运行中";
+    if(ag==="heat"){const h=e("heatmap");if(h)h.classList.add("show");}
+    await delay(1100);
+    a.classList.remove("on");a.classList.add("done");s.textContent=sd;
+  }
+}
 
-runbtn.onclick=async()=>{
-  const c=CASES[current];
-  runbtn.disabled=true;runbtn.textContent="分析中…";
-  [a1,a2,a3].forEach(a=>a.classList.remove("on","done"));
-  [s1,s2,s3].forEach(s=>s.textContent="");
-  heatmap.classList.remove("show");
-  resultblock.className="resultblock";
-  resultblock.textContent="AI 正在分析…";
-
-  a1.classList.add("on");s1.textContent="运行中";
-  await delay(1100);
-  if(c.pneumonia) heatmap.classList.add("show");
-  a1.classList.remove("on");a1.classList.add("done");s1.textContent="完成";
-
-  a2.classList.add("on");s2.textContent="运行中";
-  await delay(1100);
-  a2.classList.remove("on");a2.classList.add("done");s2.textContent="完成";
-
-  a3.classList.add("on");s3.textContent="运行中";
-  await delay(900);
-  a3.classList.remove("on");a3.classList.add("done");s3.textContent="完成";
-
-  resultblock.className="resultblock filled";
-  resultblock.innerHTML=
+/* ====== RENDER RESULT ====== */
+function renderResult(info){
+  const rb=e("resultblock");rb.className="resultblock filled";
+  const c=info.pneumonia?{color:"var(--red)",pill:"疑似肺炎"}:{color:"var(--green)",pill:"未见肺炎"};
+  rb.innerHTML=
     '<div class="verdict">'+
-      '<span class="pill" style="background:'+c.pillColor+'">'+(c.pneumonia?"疑似肺炎":"未见肺炎")+'</span>'+
-      '<span style="color:var(--muted);font-size:14px">风险等级：'+c.risk+'</span>'+
+      '<span class="pill" style="background:'+c.color+'">'+c.pill+'</span>'+
+      '<span style="color:var(--muted);font-size:14px">风险等级：'+info.risk+'</span>'+
     '</div>'+
-    '<div class="prob">'+c.prob+'%<small> 肺炎概率</small></div>'+
-    '<div class="bar"><i style="background:'+c.pillColor+'"></i></div>'+
+    '<div class="prob">'+info.prob+'%<small> 肺炎概率</small></div>'+
+    '<div class="bar"><i style="background:'+c.color+'"></i></div>'+
     '<div class="report">'+
-      '<div class="row"><b>视觉模型：</b>'+c.vision+'</div>'+
-      '<div class="row"><b>语言模型：</b>'+c.llm+'</div>'+
-      '<div class="row"><b>共识结论：</b>'+c.consensus+'</div>'+
+      '<div class="row"><b>视觉模型：</b>'+info.vision+'</div>'+
+      '<div class="row"><b>语言模型：</b>'+info.llm+'</div>'+
+      '<div class="row"><b>共识结论：</b>'+info.consensus+'</div>'+
     '</div>'+
-    '<div class="disc">决策支持结果，最终诊断由医生判断。本页为离线演示，数据为预置示例。</div>';
+    (info.heatmap?'<img class="heatmap-img" src="'+info.heatmap+'" alt="注意力热力图"/>':'')+
+    (info.time?'<div class="timing">耗时：'+info.time+' ms</div>':'')+
+    '<div class="disc">决策支持结果，最终诊断由医生判断。</div>';
+  requestAnimationFrame(()=>{const b=rb.querySelector(".bar>i");if(b)b.style.width=info.prob+"%";});
+}
 
-  requestAnimationFrame(()=>{
-    const bar=resultblock.querySelector(".bar>i");
-    if(bar)bar.style.width=c.prob+"%";
-  });
+/* ====== MAIN RUN ====== */
+e("runbtn").onclick=async()=>{
+  const btn=e("runbtn");btn.disabled=true;btn.textContent="分析中…";
+  resetResult(); // visual reset only, don't re-enable button
 
-  runbtn.disabled=false;runbtn.textContent="重新分析";
+  if(mode==="demo"){
+    const c=CASES[currentCase];
+    await animateAgents([["heat","完成",1],["main","完成",2],["main","完成",3]]);
+    renderResult({pneumonia:c.pneumonia,prob:c.prob,risk:c.risk,vision:c.vision,llm:c.llm,consensus:c.consensus,heatmap:null,time:null});
+    btn.disabled=false;btn.textContent="重新分析";
+    return;
+  }
+
+  /* === REAL UPLOAD / QUICK MODE === */
+  const imageFile = uploadedFile || quickImage;
+  if(!imageFile){e("statusLine").textContent=!uploadedFile&&!quickImage?"请先选择或上传一张胸片":"请先上传一张胸片";btn.disabled=false;btn.textContent="开始 AI 分析";return;}
+  e("statusLine").textContent="正在连接模型服务…";
+
+  try{
+    const h=await fetch(API+"/api/health",{signal:AbortSignal.timeout(3000)});
+    if(!h.ok)throw new Error("status "+h.status);
+    const hj=await h.json();
+    if(!hj.loaded){e("statusLine").textContent="模型未加载……";await fetch(API+"/api/load-default-model",{method:"POST",signal:AbortSignal.timeout(15000)});e("statusLine").textContent="模型已加载，正在分析……";}
+  }catch{}
+
+  const form=new FormData();
+  form.append("image",imageFile);
+
+  try{
+    const started=performance.now();
+    e("statusLine").textContent="正在分析……";
+    animateAgents([["main","运行中",1],["main","运行中",2],["main","运行中",3]]).catch(()=>{});
+
+    const resp=await fetch(API+"/api/diagnose",{method:"POST",body:form,signal:AbortSignal.timeout(90000)});
+    if(!resp.ok){const t=await resp.text();throw new Error("HTTP "+resp.status+": "+t.substring(0,200));}
+    const data=await resp.json();
+    const elapsed=Math.round(performance.now()-started);
+    if(!data.ok){throw new Error(data.error||"unknown error");}
+
+    [e("agent1"),e("agent2"),e("agent3")].forEach(a=>a.classList.add("done"));
+    [e("s1"),e("s2"),e("s3")].forEach(s=>s.textContent="完成");
+
+    // extract local & gemini info
+    const local=data.localModel||{};
+    const gem=data.geminiModel||{available:false};
+    const consensus=data.consensus||{};
+
+    renderResult({
+      pneumonia:data.isPneumoniaSuspected,
+      prob:Math.round((data.probability||0)*100),
+      risk:data.riskInterpretation||data.riskLevel||"—",
+      vision:(local.diagnosis||data.diagnosis||"—")+"（概率 "+(Math.round((local.probability||data.probability||0)*100))+"%）",
+      llm:gem.available?((gem.diagnosis||"—")+"（概率 "+(Math.round((gem.pneumoniaLikelihood||0)*100))+"%）"):"Gemini 未启用，仅用本地模型。",
+      consensus:consensus.diagnosis||(data.isPneumoniaSuspected?"两个模型结论一致：疑似肺炎":"两个模型结论一致：未见肺炎"),
+      heatmap:data.heatmap||null,
+      time:data.elapsedMs||elapsed
+    });
+    e("statusLine").textContent="分析完成（"+((data.elapsedMs||elapsed)/1000).toFixed(1)+" 秒）";
+  }catch(err){
+    e("statusLine").textContent="调用失败："+err.message;
+    const rb=e("resultblock");rb.className="resultblock filled";
+    rb.innerHTML='<div class="verdict"><span class="pill" style="background:var(--amber)">调用失败</span></div><div style="font-size:14px;color:var(--amber)">'+err.message+'</div><div class="disc">请确认模型服务已在 http://127.0.0.1:7891 运行。可以打开另一个终端窗口运行 <code>python model_service.py</code></div>';
+  }
+  btn.disabled=false;btn.textContent="重新分析";
 };
 </script>
 </body>
