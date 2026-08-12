@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>vital ai — 胸片肺炎初筛演示</title>
+<style>
+:root{
+  --bg:#0f1e33;--bg2:#16294a;--white:#fff;--ink:#1f2a3a;--muted:#6b7a90;
+  --line:#e4e9f0;--blue:#2e86c1;--blue-d:#1f5f96;--green:#1e9e6a;
+  --amber:#e08e0b;--red:#d64545;--soft:#f4f7fb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--soft);line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:64px 0}
+h2{font-size:30px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:16px;margin-bottom:32px}
+.src{font-size:12px;color:var(--muted);margin-top:14px}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--bg),var(--bg2));color:var(--white);padding:80px 0 72px}
+.hero .wrap{display:flex;flex-direction:column;align-items:flex-start}
+.brand{font-size:64px;font-weight:800;letter-spacing:1px}
+.tag{font-size:22px;color:#cfe2f3;margin-top:10px}
+.who{margin-top:28px;font-size:15px;color:#9fbdd8}
+.hero-badges{margin-top:26px;display:flex;gap:10px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:13px;color:#e8f1fa}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px}
+.stat .n{font-size:34px;font-weight:800;color:var(--blue-d)}
+.stat .t{color:var(--muted);font-size:14px;margin-top:6px}
+@media(max-width:860px){.stats,.demo-grid,.cards,.vgrid{grid-template-columns:1fr}}
+
+/* demo */
+.demo{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:18px;margin-bottom:14px}
+.cases{display:flex;gap:12px;margin-bottom:16px}
+.case-btn{flex:1;border:2px solid var(--line);background:var(--white);border-radius:12px;padding:12px;cursor:pointer;font-size:14px;color:var(--ink);transition:.15s;font-family:inherit}
+.case-btn:hover{border-color:var(--blue)}
+.case-btn.active{border-color:var(--blue);background:#eef6fc;font-weight:700}
+.film{background:#0b0f14;border-radius:12px;padding:10px;position:relative}
+.film svg{display:block;width:100%;height:auto;border-radius:8px}
+.heat{opacity:0;transition:opacity 1.2s ease}
+.heat.show{opacity:1}
+.runbtn{margin-top:16px;width:100%;background:var(--blue);color:var(--white);border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.runbtn:hover{background:var(--blue-d)}
+.runbtn:disabled{opacity:.55;cursor:default}
+.pipe{display:flex;flex-direction:column;gap:12px;margin-bottom:6px}
+.agent{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdff;opacity:.45;transition:.3s}
+.agent.on{opacity:1;border-color:var(--blue);box-shadow:0 3px 14px rgba(46,134,193,.15)}
+.agent.done{opacity:1;border-color:#cfe6da;background:#f2fbf6}
+.dot{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:#e7eef7;color:var(--blue-d);font-weight:700;font-size:15px}
+.agent.done .dot{background:var(--green);color:var(--white)}
+.agent .nm{font-weight:700;font-size:15px}
+.agent .ds{font-size:12.5px;color:var(--muted)}
+.agent .st{margin-left:auto;font-size:12px;color:var(--blue-d);font-weight:700}
+.arrow{text-align:center;color:var(--line);font-size:18px;line-height:0;margin:-6px 0}
+.resultblock{min-height:120px;border:1px dashed var(--line);border-radius:12px;padding:18px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.resultblock.filled{display:block;border-style:solid}
+.verdict{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pill{padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;color:var(--white)}
+.prob{font-size:40px;font-weight:800;line-height:1}
+.prob small{font-size:15px;color:var(--muted);font-weight:600}
+.bar{height:10px;border-radius:999px;background:#eef1f5;overflow:hidden;margin:10px 0 16px}
+.bar>i{display:block;height:100%;width:0;border-radius:999px;transition:width 1s ease}
+.report{font-size:13.5px;color:#3a4759;background:var(--soft);border-radius:10px;padding:14px}
+.report b{color:var(--ink)}
+.report .row{margin-bottom:6px}
+.disc{margin-top:12px;font-size:12px;color:var(--muted)}
+
+/* how */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hc{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.hc .ic{width:44px;height:44px;border-radius:12px;background:#eef6fc;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+.hc h4{font-size:17px;margin-bottom:8px}
+.hc p{font-size:14px;color:var(--muted)}
+
+/* value */
+.value{background:var(--soft)}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.v{display:flex;gap:14px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px}
+.v .vi{font-size:26px}
+.v h4{font-size:16px;margin-bottom:4px}
+.v p{font-size:14px;color:var(--muted)}
+.sdg{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.sdg span{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px}
+.sdg b{color:var(--blue-d)}
+
+/* team */
+.team{background:var(--white)}
+.tinfo{font-size:15px;color:var(--ink);max-width:600px}
+.tinfo b{color:var(--blue-d)}
+
+footer{background:var(--bg);color:#9fbdd8;text-align:center;padding:40px 0;font-size:14px}
+footer b{color:var(--white)}
+</style>
+</head>
+<body>
+
+<!-- ═══ 封面 ═══ -->
+<div class="hero">
+  <div class="wrap">
+    <div class="brand">vital ai</div>
+    <div class="tag">用 AI 为缺医地区提供胸片初筛</div>
+    <div class="who">杨匡奇　·　Agentic AI 大会 · 联合国 AI for Good</div>
+    <div class="hero-badges">
+      <span class="badge">离线可运行</span>
+      <span class="badge">无需 GPU</span>
+      <span class="badge">开源 Apache-2.0</span>
+      <span class="badge">数据不出本机</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 背景 ═══ -->
+<section>
+  <div class="wrap">
+    <h2>为什么要做这件事</h2>
+    <div class="sub">肺炎是一个规模巨大、却大多可预防的全球健康问题。</div>
+    <div class="stats">
+      <div class="stat"><div class="n">每 43 秒</div><div class="t">就有一名儿童死于肺炎</div></div>
+      <div class="stat"><div class="n">70 万+ / 年</div><div class="t">5 岁以下儿童因肺炎死亡，是儿童头号感染性致死病因</div></div>
+      <div class="stat"><div class="n">1/2 – 2/3</div><div class="t">全球人口得不到基本的放射诊断服务</div></div>
+    </div>
+    <div class="src">数据来源：UNICEF / WHO。放射诊断可及性缺口主要源于影像设备与专业医生短缺。</div>
+  </div>
+</section>
+
+<!-- ═══ 演示 ═══ -->
+<section class="demo" id="demo">
+  <div class="wrap">
+    <h2>现场演示：一次胸片初筛怎么完成</h2>
+    <div class="sub">选择一张示例胸片，点击按钮，观察多个 AI 如何协作得出诊断依据。本页为离线演示，结果为预置示例。</div>
+    <div class="demo-grid">
+
+      <!-- 左侧：胸片 + 热力图 -->
+      <div class="card">
+        <h3>1 · 选择胸片</h3>
+        <div class="cases">
+          <button class="case-btn active" data-case="pneu">疑似肺炎胸片</button>
+          <button class="case-btn" data-case="norm">正常胸片</button>
+        </div>
+        <div class="film">
+          <svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="lung" cx="50%" cy="45%" r="60%">
+                <stop offset="0%" stop-color="#3a4656"/><stop offset="100%" stop-color="#11161d"/>
+              </radialGradient>
+              <radialGradient id="hg" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(255,60,40,.85)"/>
+                <stop offset="45%" stop-color="rgba(255,160,20,.55)"/>
+                <stop offset="100%" stop-color="rgba(255,160,20,0)"/>
+              </radialGradient>
+            </defs>
+            <rect width="400" height="360" fill="url(#lung)"/>
+            <rect x="192" y="40" width="16" height="290" rx="7" fill="#5a6675" opacity=".55"/>
+            <g stroke="#7f8a99" stroke-width="3" fill="none" opacity=".5">
+              <path d="M195 70 C150 78 120 100 108 140"/>
+              <path d="M205 70 C250 78 280 100 292 140"/>
+              <path d="M195 105 C145 115 112 140 100 185"/>
+              <path d="M205 105 C255 115 288 140 300 185"/>
+              <path d="M195 145 C142 158 108 188 98 235"/>
+              <path d="M205 145 C258 158 292 188 302 235"/>
+              <path d="M196 185 C150 200 120 230 112 275"/>
+              <path d="M204 185 C250 200 280 230 288 275"/>
+            </g>
+            <path d="M120 60 C160 48 240 48 280 60" stroke="#8b95a3" stroke-width="4" fill="none" opacity=".6"/>
+            <path d="M200 190 C175 165 150 190 165 225 C175 250 200 265 200 265 C200 265 225 250 235 225 C250 190 225 165 200 190Z" fill="#2b3543" opacity=".45"/>
+            <g class="heat" id="heatmap">
+              <ellipse cx="128" cy="215" rx="52" ry="46" fill="url(#hg)"/>
+            </g>
+          </svg>
+        </div>
+        <button class="runbtn" id="runbtn">开始 AI 分析</button>
+      </div>
+
+      <!-- 右侧：AI 协作流水线 + 结果 -->
+      <div class="card">
+        <h3>2 · AI 协作分析</h3>
+        <div class="pipe">
+          <div class="agent" id="agent1">
+            <div class="dot">A1</div>
+            <div><div class="nm">视觉模型</div><div class="ds">读取胸片，定位可疑区域</div></div>
+            <div class="st" id="status1"></div>
+          </div>
+          <div class="arrow">▼</div>
+          <div class="agent" id="agent2">
+            <div class="dot">A2</div>
+            <div><div class="nm">语言模型复核</div><div class="ds">独立复核并生成文字判读</div></div>
+            <div class="st" id="status2"></div>
+          </div>
+          <div class="arrow">▼</div>
+          <div class="agent" id="agent3">
+            <div class="dot">✓</div>
+            <div><div class="nm">共识仲裁</div><div class="ds">交叉核对两方结果，给出结论</div></div>
+            <div class="st" id="status3"></div>
+          </div>
+        </div>
+        <div class="resultblock" id="resultblock">点击左侧"开始 AI 分析"查看结果</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 工作原理 ═══ -->
+<section>
+  <div class="wrap">
+    <h2>它是怎么工作的</h2>
+    <div class="sub">vital ai 不是单一模型，而是多个 AI 分工协作、互相印证。</div>
+    <div class="cards">
+      <div class="hc"><div class="ic">&#x1F50D;</div><h4>视觉模型判读</h4><p>本地运行的图像模型分析胸片，标出与肺炎相关的可疑区域。</p></div>
+      <div class="hc"><div class="ic">&#x1F4AC;</div><h4>语言模型复核</h4><p>由语言模型独立复核影像，并生成人能看懂的文字判读。</p></div>
+      <div class="hc"><div class="ic">&#x2696;&#xFE0F;</div><h4>共识与可解释</h4><p>两方结果交叉核对得出共识，用热力图标明依据，减少单点出错。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 社会价值 ═══ -->
+<section class="value">
+  <div class="wrap">
+    <h2>为什么有价值</h2>
+    <div class="sub">面向资源匮乏的真实环境设计，坚持负责任、可信、开放。</div>
+    <div class="vgrid">
+      <div class="v"><div class="vi">&#x1F310;</div><div><h4>离线可用</h4><p>可完全本地运行，断网时也能用。</p></div></div>
+      <div class="v"><div class="vi">&#x1F4BB;</div><div><h4>无需 GPU</h4><p>4 核普通电脑即可运行。</p></div></div>
+      <div class="v"><div class="vi">&#x1F512;</div><div><h4>隐私优先</h4><p>病人数据不出本机，天然保护隐私。</p></div></div>
+      <div class="v"><div class="vi">&#x1F4D6;</div><div><h4>开源透明</h4><p>Apache-2.0 许可，任何人可审查、复现、共建。</p></div></div>
+    </div>
+    <div class="sdg">
+      <span>定位：<b>决策支持</b>，最终判断始终在医生</span>
+      <span>对齐 <b>SDG 3</b> 良好健康与福祉</span>
+      <span>对齐 <b>SDG 10</b> 减少不平等</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 进展 ═══ -->
+<section class="team">
+  <div class="wrap">
+    <h2>项目进展</h2>
+    <div class="sub">已提交联合国 AI for Good 创新挑战赛并开源于 GitHub。</div>
+    <div class="tinfo">
+      <p>VitalAI 已提交 <b>ITU AI for Good ML5G 创新挑战赛（#492）</b>，面向 OPEA 企业级生成式 AI 应用场景。项目采用 <b>Apache-2.0</b> 许可，代码托管于 GitHub 公开仓库。</p>
+      <div class="src" style="margin-top:16px">GitHub 仓库：github.com/misaka190/vitalAI</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>vital ai</b>　·　用 AI 为缺医地区提供胸片初筛</div>
+    <div style="margin-top:6px">杨匡奇　·　Agentic AI 大会 · 联合国 AI for Good</div>
+    <div class="src">本页为会议离线演示，分析结果为预置示例，非真实临床诊断。演示代码亦为开源，可任意复用与修改。</div>
+  </div>
+</footer>
+
+<script>
+const CASES = {
+  pneu:{
+    pneumonia:true,prob:87,risk:"高风险",pillColor:"var(--red)",
+    vision:"右下肺野见片状高密度影，注意力集中于该区域。",
+    llm:"影像特征符合肺炎表现，建议结合临床进一步确认。",
+    consensus:"两个模型结论一致：疑似肺炎，建议尽快由医生复核。"
+  },
+  norm:{
+    pneumonia:false,prob:6,risk:"低风险",pillColor:"var(--green)",
+    vision:"双肺野清晰，未见明显异常密度影。",
+    llm:"未见肺炎相关影像特征。",
+    consensus:"两个模型结论一致：未见肺炎征象。"
+  }
+};
+let current="pneu";
+const runbtn=document.getElementById("runbtn");
+const resultblock=document.getElementById("resultblock");
+const heatmap=document.getElementById("heatmap");
+const a1=document.getElementById("agent1"),a2=document.getElementById("agent2"),a3=document.getElementById("agent3");
+const s1=document.getElementById("status1"),s2=document.getElementById("status2"),s3=document.getElementById("status3");
+
+document.querySelectorAll(".case-btn").forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll(".case-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    current=btn.dataset.case;
+    reset();
+  };
+});
+
+function reset(){
+  heatmap.classList.remove("show");
+  [a1,a2,a3].forEach(a=>a.classList.remove("on","done"));
+  [s1,s2,s3].forEach(s=>s.textContent="");
+  resultblock.className="resultblock";
+  resultblock.textContent="点击左侧\"开始 AI 分析\"查看结果";
+  runbtn.disabled=false;runbtn.textContent="开始 AI 分析";
+}
+
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+
+runbtn.onclick=async()=>{
+  const c=CASES[current];
+  runbtn.disabled=true;runbtn.textContent="分析中…";
+  [a1,a2,a3].forEach(a=>a.classList.remove("on","done"));
+  [s1,s2,s3].forEach(s=>s.textContent="");
+  heatmap.classList.remove("show");
+  resultblock.className="resultblock";
+  resultblock.textContent="AI 正在分析…";
+
+  a1.classList.add("on");s1.textContent="运行中";
+  await delay(1100);
+  if(c.pneumonia) heatmap.classList.add("show");
+  a1.classList.remove("on");a1.classList.add("done");s1.textContent="完成";
+
+  a2.classList.add("on");s2.textContent="运行中";
+  await delay(1100);
+  a2.classList.remove("on");a2.classList.add("done");s2.textContent="完成";
+
+  a3.classList.add("on");s3.textContent="运行中";
+  await delay(900);
+  a3.classList.remove("on");a3.classList.add("done");s3.textContent="完成";
+
+  resultblock.className="resultblock filled";
+  resultblock.innerHTML=
+    '<div class="verdict">'+
+      '<span class="pill" style="background:'+c.pillColor+'">'+(c.pneumonia?"疑似肺炎":"未见肺炎")+'</span>'+
+      '<span style="color:var(--muted);font-size:14px">风险等级：'+c.risk+'</span>'+
+    '</div>'+
+    '<div class="prob">'+c.prob+'%<small> 肺炎概率</small></div>'+
+    '<div class="bar"><i style="background:'+c.pillColor+'"></i></div>'+
+    '<div class="report">'+
+      '<div class="row"><b>视觉模型：</b>'+c.vision+'</div>'+
+      '<div class="row"><b>语言模型：</b>'+c.llm+'</div>'+
+      '<div class="row"><b>共识结论：</b>'+c.consensus+'</div>'+
+    '</div>'+
+    '<div class="disc">决策支持结果，最终诊断由医生判断。本页为离线演示，数据为预置示例。</div>';
+
+  requestAnimationFrame(()=>{
+    const bar=resultblock.querySelector(".bar>i");
+    if(bar)bar.style.width=c.prob+"%";
+  });
+
+  runbtn.disabled=false;runbtn.textContent="重新分析";
+};
+</script>
+</body>
+</html>
